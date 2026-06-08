@@ -9,6 +9,8 @@ using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
 using Microsoft.OpenApi.Models;
 using SimpleCoupon.Models;
+using SimpleCoupon.Repository;
+using SimpleCoupon.Service;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -34,9 +36,12 @@ namespace SimpleCoupon
             services.AddDbContext<ApplicationDbContext>(options =>
           options.UseSqlServer(Configuration.GetConnectionString("DefaultConnection")));
 
+            services.AddScoped<ICouponRepo, CouponRepo>();
+            services.AddScoped<ICouponService, CouponService>();
+
             services.AddSwaggerGen(c =>
             {
-                c.SwaggerDoc("v1", new OpenApiInfo { Title = "SimpleCoupon", Version = "v1" });
+                c.SwaggerDoc("Coupon", new OpenApiInfo { Title = "Coupon APIs", Version = "v1" });
             });
         }
 
@@ -47,7 +52,10 @@ namespace SimpleCoupon
             {
                 app.UseDeveloperExceptionPage();
                 app.UseSwagger();
-                app.UseSwaggerUI(c => c.SwaggerEndpoint("/swagger/v1/swagger.json", "SimpleCoupon v1"));
+                app.UseSwaggerUI(c =>
+                {
+                    c.SwaggerEndpoint("/swagger/Coupon/swagger.json", "Coupon v1");
+                });
             }
 
             app.UseHttpsRedirection();

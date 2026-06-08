@@ -12,7 +12,6 @@ namespace SimpleCoupon.Models
         public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options) : base(options)
         {
         }
-        public DbSet<Product> Products { get; set; }
         public DbSet<Coupon> Coupons { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
@@ -25,6 +24,9 @@ namespace SimpleCoupon.Models
                 e.Property(c => c.Id)
                 .ValueGeneratedOnAdd()
                 .UseIdentityColumn();
+
+                e.HasIndex(c => c.Code)
+                .IsUnique();
             });
         }
 
